@@ -137,6 +137,28 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
 
 .social-links{margin-top:18px;padding-top:18px;border-top:1px solid #ffffff1c}.social-links p{margin-top:0;font-weight:750;color:#eee5ff}.social-link{display:flex;align-items:center;gap:10px;margin:9px 0;padding:12px 14px;border-radius:11px;text-decoration:none;color:#e9d5ff;background:#ffffff09;border:1px solid #ffffff18;transition:.2s}.social-link:hover{transform:translateX(4px);border-color:#a855f7aa;background:#a855f718;box-shadow:0 0 18px #9333ea22}.social-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#d946ef,#38bdf8);box-shadow:0 0 10px #a855f7}.social-arrow{margin-left:auto;color:#67e8f9}
 @media(max-width:520px){.service-choices,.wizard-plans,.dm-cta-row{grid-template-columns:1fr}.choice-card{padding:13px}.wizard-heading{align-items:flex-start}.step-counter{font-size:.7rem;padding:7px 9px}.wizard-actions{position:sticky;bottom:8px;padding:8px;background:#080713ef;backdrop-filter:blur(12px);border-radius:13px;z-index:2}.wizard-actions .btn{padding:12px 13px;font-size:.88rem}.wizard-step-title{align-items:flex-start}}
+
+/* Social sign-in buttons + Duonix welcome animation */
+.auth-social{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;margin:9px 0 0;padding:12px 14px;border:1px solid #ffffff2b;border-radius:12px;background:#ffffff0a;color:#fff;font:inherit;font-size:.9rem;font-weight:850;cursor:pointer;transition:.2s}
+.auth-social:hover{transform:translateY(-2px);border-color:#a855f7;box-shadow:0 0 20px #9333ea33}
+.auth-social:disabled{opacity:.55;cursor:wait;transform:none}
+.auth-social .provider-icon{width:20px;height:20px;display:grid;place-items:center;font-weight:1000;font-size:1.05rem}
+.auth-social.google .provider-icon{background:#fff;border-radius:50%;color:#4285f4}
+.auth-social.instagram .provider-icon{border-radius:6px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#a855f7);color:#fff}
+.auth-small-note{font-size:.7rem;color:#9488aa;line-height:1.5;text-align:center;margin:10px 0 0}
+#duonixIntro{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;background:#070511;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden}
+#duonixIntro.play{visibility:visible;animation:introFade 3.2s ease forwards}
+.intro-word{position:relative;z-index:2;font-size:clamp(2.8rem,12vw,7rem);font-weight:1000;letter-spacing:.12em;color:#fff;text-shadow:0 0 18px #a855f7,0 0 48px #38bdf8;animation:introLogo 2.7s cubic-bezier(.16,1,.3,1) both}
+.intro-word:after{content:'CREATIVE DIGITAL STUDIO';display:block;text-align:center;font-size:clamp(.55rem,2vw,.9rem);letter-spacing:.45em;color:#c4b5fd;margin-top:15px}
+.intro-ring{position:absolute;width:min(70vw,440px);aspect-ratio:1;border:1px solid #a855f788;border-radius:50%;box-shadow:0 0 45px #9333ea55,inset 0 0 45px #38bdf833;animation:ringExpand 2.5s ease-out both}
+.intro-ring:before,.intro-ring:after{content:'';position:absolute;inset:12%;border:1px solid #38bdf877;border-radius:50%;animation:ringExpand 2.2s ease-out both}
+.intro-ring:after{inset:25%;animation-delay:.18s}
+.intro-burst{position:absolute;inset:0;background:radial-gradient(circle at center,#fff 0,#a855f7aa 2%,#38bdf855 9%,transparent 34%);opacity:0;animation:particleBlast .85s ease-out 1.85s both}
+@keyframes introFade{0%{opacity:0}10%,76%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes introLogo{0%{opacity:0;transform:scale(.45);filter:blur(18px)}35%{opacity:1;transform:scale(1.08);filter:blur(0)}65%{transform:scale(1)}100%{opacity:0;transform:scale(1.5);filter:blur(10px)}}
+@keyframes ringExpand{0%{transform:scale(.25);opacity:0}35%{opacity:1}100%{transform:scale(1.55);opacity:0}}
+@keyframes particleBlast{0%{opacity:0;transform:scale(.1)}20%{opacity:1}100%{opacity:0;transform:scale(2.8)}}
+@media(prefers-reduced-motion:reduce){#duonixIntro.play,.intro-word,.intro-ring,.intro-burst{animation-duration:.01ms!important;animation-delay:0ms!important}}
 </style>
 </head>
 <body>
@@ -158,8 +180,8 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
 
     <form id="authForm" novalidate>
       <div class="auth-field" id="usernameField" hidden>
-        <label for="authUsername">Creator / Display Name</label>
-        <input id="authUsername" type="text" maxlength="32" autocomplete="nickname" placeholder="e.g. duonix_creator">
+        <label for="authUsername">Creator / Instagram Username</label>
+        <input id="authUsername" type="text" maxlength="32" autocomplete="nickname" placeholder="e.g. your_instagram_id">
       </div>
       <div class="auth-field">
         <label for="authEmail">Email Address</label>
@@ -173,12 +195,17 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
       <div class="auth-status" id="authStatus" role="alert" aria-live="polite"></div>
     </form>
 
+    <button type="button" class="auth-social google" id="googleLoginBtn"><span class="provider-icon">G</span><span>Continue with Google</span></button>
+    <button type="button" class="auth-social instagram" id="instagramLoginBtn"><span class="provider-icon">◎</span><span>Continue with Instagram</span></button>
+    <p class="auth-small-note">Instagram sign-in requires Meta OAuth setup. You can add your Instagram username when creating your Duonix account.</p>
     <div class="auth-divider">OR</div>
     <p class="auth-switch-note" id="authSwitchText">
       New to DuonixMC? <button type="button" id="switchToSignup">Create Account</button>
     </p>
   </div>
 </div>
+
+<div id="duonixIntro" aria-hidden="true"><div class="intro-ring"></div><div class="intro-word">DUONIX</div><div class="intro-burst"></div></div>
 
 <!-- MAIN WEBSITE CONTENT (LOCKED UNTIL FIREBASE AUTH CONFIRMS) -->
 <div class="app-shell locked" id="appShell">
@@ -372,7 +399,9 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   updateProfile,
-  signOut
+  signOut,
+  GoogleAuthProvider,
+  signInWithPopup
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // =========================================================================
@@ -415,6 +444,20 @@ const authStatus = document.getElementById("authStatus");
 const authSwitchText = document.getElementById("authSwitchText");
 const navUserEmail = document.getElementById("navUserEmail");
 const logoutBtn = document.getElementById("logoutBtn");
+const googleLoginBtn = document.getElementById("googleLoginBtn");
+const instagramLoginBtn = document.getElementById("instagramLoginBtn");
+const duonixIntro = document.getElementById("duonixIntro");
+let introPlayedForUser = null;
+
+function playDuonixIntro(user) {
+  const key = user?.uid || "guest";
+  if (introPlayedForUser === key) return;
+  introPlayedForUser = key;
+  duonixIntro.classList.remove("play");
+  void duonixIntro.offsetWidth;
+  duonixIntro.classList.add("play");
+  window.setTimeout(() => duonixIntro.classList.remove("play"), 3400);
+}
 
 let authMode = "login";
 
@@ -476,7 +519,11 @@ function mapFirebaseError(error) {
     case "auth/network-request-failed":
       return "WRONG: Network error. Please check your connection.";
     case "auth/operation-not-allowed":
-      return "WRONG: Enable Email/Password authentication in Firebase Console.";
+      return "WRONG: Enable this sign-in provider in Firebase Console.";
+    case "auth/popup-closed-by-user":
+      return "Google sign-in was cancelled. You can try again.";
+    case "auth/popup-blocked":
+      return "Your browser blocked the sign-in popup. Allow popups and try again.";
     default:
       return "WRONG: " + (error?.message || "Authentication failed.");
   }
@@ -495,12 +542,37 @@ if (!isFirebaseConfigured) {
       navUserEmail.textContent = user.displayName || user.email || "Member";
       appShell.classList.remove("locked");
       authOverlay.classList.add("hidden");
+      playDuonixIntro(user);
     } else {
       appShell.classList.add("locked");
       authOverlay.classList.remove("hidden");
     }
   });
 }
+
+googleLoginBtn.addEventListener("click", async () => {
+  clearAuthStatus();
+  if (!auth) {
+    showAuthStatus("wrong", "Firebase is not configured. Please check the Firebase project settings.");
+    return;
+  }
+  googleLoginBtn.disabled = true;
+  googleLoginBtn.querySelector("span:last-child").textContent = "Connecting to Google...";
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    showAuthStatus("wrong", mapFirebaseError(err));
+  } finally {
+    googleLoginBtn.disabled = false;
+    googleLoginBtn.querySelector("span:last-child").textContent = "Continue with Google";
+  }
+});
+
+instagramLoginBtn.addEventListener("click", () => {
+  showAuthStatus("wrong", "Instagram sign-in is not enabled yet. It needs a Meta Developer app, Instagram OAuth configuration and a secure backend. For now, choose Create Account and enter your Instagram username.");
+});
 
 authForm.addEventListener("submit", async (e) => {
   e.preventDefault();
