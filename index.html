@@ -144,7 +144,6 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
 .auth-social:disabled{opacity:.55;cursor:wait;transform:none}
 .auth-social .provider-icon{width:20px;height:20px;display:grid;place-items:center;font-weight:1000;font-size:1.05rem}
 .auth-social.google .provider-icon{background:#fff;border-radius:50%;color:#4285f4}
-.auth-social.instagram .provider-icon{border-radius:6px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#a855f7);color:#fff}
 .auth-small-note{font-size:.7rem;color:#9488aa;line-height:1.5;text-align:center;margin:10px 0 0}
 #duonixIntro{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;background:#070511;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden}
 #duonixIntro.play{visibility:visible;animation:introFade 3.2s ease forwards}
@@ -158,6 +157,10 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
 @keyframes introLogo{0%{opacity:0;transform:scale(.45);filter:blur(18px)}35%{opacity:1;transform:scale(1.08);filter:blur(0)}65%{transform:scale(1)}100%{opacity:0;transform:scale(1.5);filter:blur(10px)}}
 @keyframes ringExpand{0%{transform:scale(.25);opacity:0}35%{opacity:1}100%{transform:scale(1.55);opacity:0}}
 @keyframes particleBlast{0%{opacity:0;transform:scale(.1)}20%{opacity:1}100%{opacity:0;transform:scale(2.8)}}
+
+/* Live rating panel and polished interaction motion */
+.ratings-section{max-width:900px;margin-inline:auto}.rating-panel{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px;border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#171029dd,#0c1b30dd);box-shadow:0 18px 50px #0005}.rating-summary,.rating-vote{display:flex;flex-direction:column;justify-content:center;gap:8px}.rating-summary strong{font-size:2.7rem;line-height:1;color:#fff}.rating-stars,.star-picker{color:#fbbf24;letter-spacing:4px;font-size:1.5rem}.rating-summary small,.rating-vote small{color:var(--muted);font-size:.8rem}.star-picker{display:flex;gap:5px;letter-spacing:0}.star-picker button{border:0;background:transparent;color:#756b89;font-size:2rem;padding:0 3px;cursor:pointer;transition:transform .18s,color .18s}.star-picker button:hover,.star-picker button.active{color:#fbbf24;transform:translateY(-3px) scale(1.08)}.service,.step,.contact-card,.form-card,.choice-card,.wizard-plan-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.service:hover,.step:hover{transform:translateY(-5px);box-shadow:0 18px 40px #0005}@media(max-width:600px){.rating-panel{grid-template-columns:1fr}.rating-summary{padding-bottom:14px;border-bottom:1px solid #ffffff20}}
+
 @media(prefers-reduced-motion:reduce){#duonixIntro.play,.intro-word,.intro-ring,.intro-burst{animation-duration:.01ms!important;animation-delay:0ms!important}}
 </style>
 </head>
@@ -196,8 +199,7 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
     </form>
 
     <button type="button" class="auth-social google" id="googleLoginBtn"><span class="provider-icon">G</span><span>Continue with Google</span></button>
-    <button type="button" class="auth-social instagram" id="instagramLoginBtn"><span class="provider-icon">◎</span><span>Continue with Instagram</span></button>
-    <p class="auth-small-note">Instagram sign-in requires Meta OAuth setup. You can add your Instagram username when creating your Duonix account.</p>
+    <p class="auth-small-note">Email accounts require email verification. You can also continue securely with Google.</p>
     <div class="auth-divider">OR</div>
     <p class="auth-switch-note" id="authSwitchText">
       New to DuonixMC? <button type="button" id="switchToSignup">Create Account</button>
@@ -289,8 +291,8 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
         <p>For collaborations, custom designs and project enquiries, generate your order summary in the wizard and reach out on Instagram.</p>
         <div class="social-links" aria-label="Instagram accounts">
           <p style="margin-bottom:10px">📸 Official Instagram Accounts</p>
-          <a class="social-link" href="https://www.instagram.com/zh_minex_/" target="_blank" rel="noopener noreferrer"><span class="social-dot"></span>@zh_minex_ <span class="social-arrow">↗</span></a>
-          <a class="social-link" href="https://www.instagram.com/also.playz_/" target="_blank" rel="noopener noreferrer"><span class="social-dot"></span>@also.playz_ <span class="social-arrow">↗</span></a>
+          <a class="social-link" href="https://www.instagram.com/zh__minex_?cnvx=MXg0ZmRkdGNrdDViMQ==" target="_blank" rel="noopener noreferrer"><span class="social-dot"></span>@zh__minex_ <span class="social-arrow">↗</span></a>
+          <a class="social-link" href="https://www.instagram.com/also.playz_?bqrl=MTBqOTg3ZzM2dG9xNA==" target="_blank" rel="noopener noreferrer"><span class="social-dot"></span>@also.playz_ <span class="social-arrow">↗</span></a>
         </div>
         <p class="note">Choose your plan in the order wizard. No payment is collected on this website.</p>
       </div>
@@ -321,14 +323,14 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
         </div>
 
         <div class="wizard-step" data-step="3" hidden>
-          <div class="wizard-step-title"><span class="wizard-number">03</span><div><h4>Choose your plan</h4><p>Free Plan is active; Premium Plan is Coming Soon.</p></div></div>
+          <div class="wizard-step-title"><span class="wizard-number">03</span><div><h4>Choose your plan</h4><p>Starter Plan is active; Premium Plan is Coming Soon.</p></div></div>
           <div class="wizard-plans">
-            <label class="wizard-plan-card selected" id="freePlanCard">
-              <input type="radio" name="plan" value="Free Plan" checked>
+            <label class="wizard-plan-card selected" id="starterPlanCard">
+              <input type="radio" name="plan" value="Starter Plan" checked>
               <span class="plan-kicker">Active &amp; Available</span>
-              <strong class="wizard-price">FREE</strong>
-              <b>Free Plan</b>
-              <span>All services are available at standard prices (₹10 – ₹29).</span>
+              <strong class="wizard-price">STARTER</strong>
+              <b>Starter Plan</b>
+              <span>Services are available at standard prices (₹10 – ₹29).</span>
               <em>Selected &amp; Active</em>
             </label>
             <div class="wizard-plan-card coming-soon" id="premiumPlanCard" role="button" tabindex="0" aria-disabled="true">
@@ -341,7 +343,7 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
           </div>
           <div class="premium-info" id="premiumInfo" hidden>
             <b>✨ Premium Plan — COMING SOON</b>
-            <p>Purchasing for the Premium Plan is currently disabled. Your order stays on the active Free Plan.</p>
+            <p>Purchasing for the Premium Plan is currently disabled. Your order stays on the active Starter Plan.</p>
           </div>
         </div>
 
@@ -361,8 +363,8 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
             <h4>Order Summary Ready!</h4>
             <p>Your order summary has been generated below. DM our official Instagram accounts with your Order ID to get started.</p>
             <div class="dm-cta-row">
-              <a href="https://www.instagram.com/zh_minex_/" target="_blank" rel="noopener noreferrer">DM @zh_minex_ ↗</a>
-              <a href="https://www.instagram.com/also.playz_/" target="_blank" rel="noopener noreferrer">DM @also.playz_ ↗</a>
+              <a href="https://www.instagram.com/zh__minex_?cnvx=MXg0ZmRkdGNrdDViMQ==" target="_blank" rel="noopener noreferrer">DM @zh__minex_ ↗</a>
+              <a href="https://www.instagram.com/also.playz_?bqrl=MTBqOTg3ZzM2dG9xNA==" target="_blank" rel="noopener noreferrer">DM @also.playz_ ↗</a>
             </div>
           </div>
         </div>
@@ -378,12 +380,23 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
     </div>
   </section>
 
+  <section id="ratings" class="reveal ratings-section" style="padding-top:15px">
+    <div class="eyebrow">Community feedback</div><h2 class="section-title">Live Community Rating</h2>
+    <p class="sub">Rate your experience. The average and rating count update live for signed-in visitors.</p>
+    <div class="rating-panel">
+      <div class="rating-summary"><strong id="ratingAverage">—</strong><span class="rating-stars" id="ratingStars" aria-label="No ratings yet">☆☆☆☆☆</span><small id="ratingCount">Loading live ratings…</small></div>
+      <div class="rating-vote"><b>Your rating</b><div class="star-picker" role="group" aria-label="Choose a rating from one to five stars">
+        <button type="button" data-rating="1" aria-label="1 star">★</button><button type="button" data-rating="2" aria-label="2 stars">★</button><button type="button" data-rating="3" aria-label="3 stars">★</button><button type="button" data-rating="4" aria-label="4 stars">★</button><button type="button" data-rating="5" aria-label="5 stars">★</button>
+      </div><small id="ratingMessage" aria-live="polite">Choose 1–5 stars to submit your rating.</small></div>
+    </div>
+  </section>
+
   <section class="reveal" style="padding-top:15px">
     <div class="eyebrow">Quick answers</div><h2 class="section-title">FAQ</h2>
     <div class="faq">
-      <details><summary>How do I place an order?</summary><p>Select your service in the order wizard, enter your Instagram ID and project details, confirm your order summary, and DM @zh_minex_ or @also.playz_ on Instagram.</p></details>
+      <details><summary>How do I place an order?</summary><p>Select your service in the order wizard, enter your Instagram ID and project details, confirm your order summary, and DM @zh__minex_ or @also.playz_ on Instagram.</p></details>
       <details><summary>Do I need an Instagram account?</summary><p>Please add your Instagram ID so we can identify your order and coordinate with you.</p></details>
-      <details><summary>How do pricing and plans work?</summary><p>All services are available under the Free Plan with transparent prices below ₹30 (₹10 to ₹29). The Premium Plan is currently Coming Soon.</p></details>
+      <details><summary>How do pricing and plans work?</summary><p>All services are available under the Starter Plan with transparent prices from ₹10 to ₹29. The Premium Plan is currently Coming Soon.</p></details>
     </div>
   </section>
 
@@ -401,20 +414,22 @@ import {
   updateProfile,
   signOut,
   GoogleAuthProvider,
-  signInWithPopup
+  signInWithPopup,
+  sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // =========================================================================
 // REPLACE WITH YOUR REAL FIREBASE PROJECT CONFIGURATION FROM FIREBASE CONSOLE
 // =========================================================================
 const firebaseConfig = {
-  apiKey: "AIzaSyDmfboMMG0O_EpMehWXf4c6XRpk0bYDAqU",
-  authDomain: "duonixmc-feb01.firebaseapp.com",
-  projectId: "duonixmc-feb01",
-  storageBucket: "duonixmc-feb01.firebasestorage.app",
-  messagingSenderId: "427520539989",
-  appId: "1:427520539989:web:47bec37c483905ab5cc3dc",
-  measurementId: "G-ZHXL36S5QR"
+  apiKey: "AIzaSyAoMzfsu0Qo0iOFWYnV_N7qyljshP07fJY",
+  authDomain: "duonixmc-89ca0.firebaseapp.com",
+  projectId: "duonixmc-89ca0",
+  storageBucket: "duonixmc-89ca0.firebasestorage.app",
+  messagingSenderId: "199371890691",
+  appId: "1:199371890691:web:42ff32ebe6b61e5f592e36",
+  measurementId: "G-KEESMZWLMT"
 };
 
 const isFirebaseConfigured = Boolean(
@@ -428,6 +443,10 @@ let auth = null;
 if (isFirebaseConfigured) {
   const app = initializeApp(firebaseConfig);
   auth = getAuth(app);
+  window.duonixAuth = { auth, onAuthStateChanged };
+  window.duonixDb = getFirestore(app);
+  window.duonixFirestore = { collection, doc, setDoc, onSnapshot, serverTimestamp };
+  window.dispatchEvent(new Event('duonix-firebase-ready'));
 }
 
 const authOverlay = document.getElementById("authOverlay");
@@ -445,19 +464,15 @@ const authSwitchText = document.getElementById("authSwitchText");
 const navUserEmail = document.getElementById("navUserEmail");
 const logoutBtn = document.getElementById("logoutBtn");
 const googleLoginBtn = document.getElementById("googleLoginBtn");
-const instagramLoginBtn = document.getElementById("instagramLoginBtn");
 const duonixIntro = document.getElementById("duonixIntro");
-let introPlayedForUser = null;
-
-function playDuonixIntro(user) {
-  const key = user?.uid || "guest";
-  if (introPlayedForUser === key) return;
-  introPlayedForUser = key;
+function playDuonixIntro() {
   duonixIntro.classList.remove("play");
   void duonixIntro.offsetWidth;
   duonixIntro.classList.add("play");
   window.setTimeout(() => duonixIntro.classList.remove("play"), 3400);
 }
+// Play once on every fresh page load, regardless of authentication state.
+playDuonixIntro();
 
 let authMode = "login";
 
@@ -538,11 +553,10 @@ if (!isFirebaseConfigured) {
   );
 } else {
   onAuthStateChanged(auth, (user) => {
-    if (user) {
+    if (user && (user.emailVerified || user.providerData.some(p => p.providerId === "google.com"))) {
       navUserEmail.textContent = user.displayName || user.email || "Member";
       appShell.classList.remove("locked");
       authOverlay.classList.add("hidden");
-      playDuonixIntro(user);
     } else {
       appShell.classList.add("locked");
       authOverlay.classList.remove("hidden");
@@ -568,10 +582,6 @@ googleLoginBtn.addEventListener("click", async () => {
     googleLoginBtn.disabled = false;
     googleLoginBtn.querySelector("span:last-child").textContent = "Continue with Google";
   }
-});
-
-instagramLoginBtn.addEventListener("click", () => {
-  showAuthStatus("wrong", "Instagram sign-in is not enabled yet. It needs a Meta Developer app, Instagram OAuth configuration and a secure backend. For now, choose Create Account and enter your Instagram username.");
 });
 
 authForm.addEventListener("submit", async (e) => {
@@ -610,10 +620,18 @@ authForm.addEventListener("submit", async (e) => {
         await updateProfile(cred.user, { displayName });
         navUserEmail.textContent = displayName;
       }
-      showAuthStatus("success", "SUCCESS: Account created with Firebase! Welcome to DuonixMC.");
+      await sendEmailVerification(cred.user);
+      await signOut(auth);
+      showAuthStatus("success", "Verification link sent to your email. Open it, then log in again.");
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
-      showAuthStatus("success", "SUCCESS: Login verified by Firebase! Welcome back to DuonixMC.");
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      if (!cred.user.emailVerified) {
+        await sendEmailVerification(cred.user);
+        await signOut(auth);
+        showAuthStatus("wrong", "Please verify your email first. A fresh verification link has been sent.");
+      } else {
+        showAuthStatus("success", "Email verified. Welcome back to DuonixMC!");
+      }
     }
     authForm.reset();
   } catch (err) {
@@ -710,6 +728,70 @@ addEventListener('resize', resize);
 resize();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
 
+// Firestore-backed live ratings. Each signed-in user can keep one rating.
+const ratingAverageEl = document.getElementById('ratingAverage');
+const ratingStarsEl = document.getElementById('ratingStars');
+const ratingCountEl = document.getElementById('ratingCount');
+const ratingMessageEl = document.getElementById('ratingMessage');
+const ratingButtons = [...document.querySelectorAll('.star-picker button')];
+let currentUserRating = 0;
+let ratingUnsubscribe = null;
+function paintRatingSelection(value) {
+  ratingButtons.forEach(btn => btn.classList.toggle('active', Number(btn.dataset.rating) <= value));
+}
+function startLiveRatings(user) {
+  if (ratingUnsubscribe) ratingUnsubscribe();
+  const verified = user && (user.emailVerified || user.providerData.some(p => p.providerId === 'google.com'));
+  if (!window.duonixDb || !verified) {
+    ratingAverageEl.textContent = '—';
+    ratingCountEl.textContent = 'Log in to view and submit community ratings.';
+    return;
+  }
+  ratingUnsubscribe = window.duonixFirestore.onSnapshot(window.duonixFirestore.collection(window.duonixDb, 'siteRatings'), snapshot => {
+    const values = snapshot.docs.map(d => Number(d.data().rating)).filter(v => Number.isInteger(v) && v >= 1 && v <= 5);
+    const avg = values.length ? values.reduce((a,b) => a+b, 0) / values.length : 0;
+    ratingAverageEl.textContent = values.length ? avg.toFixed(1) : '—';
+    ratingStarsEl.textContent = values.length ? '★'.repeat(Math.round(avg)) + '☆'.repeat(5 - Math.round(avg)) : '☆☆☆☆☆';
+    ratingStarsEl.setAttribute('aria-label', values.length ? `${avg.toFixed(1)} out of 5 stars` : 'No ratings yet');
+    ratingCountEl.textContent = `${values.length} ${values.length === 1 ? 'rating' : 'ratings'} · updates live`;
+    const mine = snapshot.docs.find(d => d.id === user.uid);
+    currentUserRating = mine ? Number(mine.data().rating) : 0;
+    paintRatingSelection(currentUserRating);
+    if (mine) ratingMessageEl.textContent = 'Your rating is saved. You can change it anytime.';
+  }, error => {
+    ratingCountEl.textContent = 'Live ratings need Firestore database rules setup.';
+    ratingMessageEl.textContent = 'Ratings are temporarily unavailable.';
+    console.error('Live ratings:', error);
+  });
+}
+ratingButtons.forEach(btn => btn.addEventListener('click', async () => {
+  const user = window.duonixAuth?.auth.currentUser;
+  const value = Number(btn.dataset.rating);
+  const verified = user && (user.emailVerified || user.providerData.some(p => p.providerId === 'google.com'));
+  if (!verified || !window.duonixDb) {
+    ratingMessageEl.textContent = 'Please log in first to submit a rating.';
+    return;
+  }
+  ratingButtons.forEach(b => b.disabled = true);
+  ratingMessageEl.textContent = 'Saving your rating…';
+  try {
+    await window.duonixFirestore.setDoc(window.duonixFirestore.doc(window.duonixDb, 'siteRatings', user.uid), { rating: value, updatedAt: window.duonixFirestore.serverTimestamp() });
+    currentUserRating = value;
+    paintRatingSelection(value);
+    ratingMessageEl.textContent = 'Thanks! Your rating is saved and the live average is updating.';
+  } catch (error) {
+    ratingMessageEl.textContent = 'Could not save yet. Check the Firestore rules setup.';
+    console.error('Rating save:', error);
+  } finally {
+    ratingButtons.forEach(b => b.disabled = false);
+  }
+}));
+function connectLiveRatings() {
+  if (window.duonixAuth) window.duonixAuth.onAuthStateChanged(window.duonixAuth.auth, user => startLiveRatings(user));
+}
+window.addEventListener('duonix-firebase-ready', connectLiveRatings, { once: true });
+connectLiveRatings();
+
 // Order Wizard Logic
 const wizardForm = document.getElementById('orderForm');
 const wizardSteps = [...wizardForm.querySelectorAll('.wizard-step')];
@@ -737,7 +819,7 @@ function servicePrice() {
   return selectedServiceInput()?.dataset.price || '—';
 }
 function selectedPlan() {
-  return 'Free Plan';
+  return 'Starter Plan';
 }
 
 function showStep(step) {
