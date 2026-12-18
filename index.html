@@ -171,10 +171,19 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
 #adIntro video{display:block;width:100%;max-height:72vh;object-fit:contain;background:#000;border:1px solid #a855f7;border-radius:16px;box-shadow:0 0 38px #9333ea55}
 #adIntro .ad-note{font-size:13px;color:#c4b5fd;margin:12px 0}
 #adIntro button{border:1px solid #c084fc;background:linear-gradient(110deg,#7e22ce,#2563eb);color:#fff;border-radius:10px;padding:10px 17px;font-weight:800;margin:4px;cursor:pointer}
+
+#orderBlast{position:fixed;inset:0;z-index:30000;display:none;place-items:center;pointer-events:none;overflow:hidden}
+#orderBlast.show{display:grid}
+#orderBlast .blast-core{font-size:clamp(2rem,8vw,5rem);font-weight:1000;color:#fff;text-align:center;text-shadow:0 0 20px #22c55e,0 0 55px #38bdf8;animation:blastPop 1.35s ease-out both}
+#orderBlast .blast-ring{position:absolute;width:20vmin;height:20vmin;border:5px solid #67e8f9;border-radius:50%;box-shadow:0 0 35px #38bdf8;animation:blastRing 1.1s ease-out both}
+@keyframes blastPop{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes blastRing{0%{opacity:1;transform:scale(.1)}100%{opacity:0;transform:scale(12)}}
+@media(prefers-reduced-motion:reduce){#orderBlast .blast-core,#orderBlast .blast-ring{animation:none}}
 </style>
 
 </head>
 <body>
+<div id="orderBlast" aria-hidden="true"><div class="blast-ring"></div><div class="blast-core">ORDER SUCCESSFUL!</div></div>
 <div id="adIntro" aria-label="DUONIXMC advertisement">
  <div class="ad-box">
   <video id="duonixAdVideo" playsinline muted preload="auto">
@@ -196,7 +205,7 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
  let started=false;
  const finish=()=>{layer.classList.remove('show');video.pause();video.currentTime=0;started=false;};
  video.addEventListener('ended',finish);
- sound?.addEventListener('click',()=>{video.muted=false;sound.textContent='Sound on';});
+ sound?.addEventListener('click',()=>{video.muted=false;video.play().catch(()=>{});sound.textContent='Sound on';});
  play?.addEventListener('click',()=>{
    play.hidden=true;
    video.play().then(()=>{started=true;}).catch(()=>{play.hidden=false;});
@@ -271,6 +280,7 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
       <a href="#services">Services</a>
       <a href="#process">How it works</a>
       <a href="#contact">Contact</a>
+      <button type="button" class="logout-btn" id="navAccountBtn" style="background:linear-gradient(110deg,#7e22ce,#2563eb);margin-right:8px">Account</button>
       <div class="user-pill">
         <span id="navUserEmail">Member</span>
         <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
@@ -412,9 +422,9 @@ footer{text-align:center;padding:30px 16px;border-top:1px solid #ffffff14;color:
           <div class="wizard-step-title"><span class="wizard-number">05</span><div><h4>Review &amp; Confirm Order</h4><p>Check your selected service, price and details before confirming.</p></div></div>
           <div class="review-list" id="orderReview"></div>
           <div class="order-confirmed-box" id="orderConfirmedBox" hidden>
-            <span class="confirmed-badge">✓ ORDER CONFIRMED</span>
-            <h4>Order Summary Ready!</h4>
-            <p>Your order summary has been generated below. DM our official Instagram accounts with your Order ID to get started.</p>
+            <span class="confirmed-badge">✓ ORDER REQUEST READY</span>
+            <h4>Your order request is ready!</h4>
+            <p>Your order request ID has been generated. Send it to our official Instagram account to confirm the project. No online payment or automatic order processing happens on this website.</p>
             <div class="dm-cta-row">
               <a href="https://www.instagram.com/zh__minex_?cnvx=MXg0ZmRkdGNrdDViMQ==" target="_blank" rel="noopener noreferrer">DM @zh__minex_ ↗</a>
               <a href="https://www.instagram.com/also.playz_?bqrl=MTBqOTg3ZzM2dG9xNA==" target="_blank" rel="noopener noreferrer">DM @also.playz_ ↗</a>
@@ -468,7 +478,8 @@ import {
   signOut,
   GoogleAuthProvider,
   signInWithPopup,
-  sendEmailVerification
+  sendEmailVerification,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -714,6 +725,40 @@ authForm.addEventListener("submit", async (e) => {
     authSubmitBtn.disabled = false;
     authSubmitBtn.textContent = authMode === "signup" ? "Create Account" : "Login";
   }
+});
+
+
+const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
+forgotPasswordBtn?.addEventListener("click", async () => {
+  clearAuthStatus();
+  const email = authEmail.value.trim();
+  if (!email) {
+    showAuthStatus("wrong", "Enter your email address first, then tap Forgot password.");
+    authEmail.focus();
+    return;
+  }
+  if (!auth) {
+    showAuthStatus("wrong", "Firebase is not configured. Password reset is unavailable.");
+    return;
+  }
+  forgotPasswordBtn.disabled = true;
+  forgotPasswordBtn.textContent = "Sending reset link...";
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showAuthStatus("success", "Password reset email sent. Check your Inbox and Spam folder.");
+  } catch (err) {
+    showAuthStatus("wrong", mapFirebaseError(err));
+  } finally {
+    forgotPasswordBtn.disabled = false;
+    forgotPasswordBtn.textContent = "Forgot password?";
+  }
+});
+
+document.getElementById("navAccountBtn")?.addEventListener("click", () => {
+  if (auth) signOut(auth).catch(() => {});
+  setAuthMode("login");
+  appShell.classList.add("locked");
+  authOverlay.classList.remove("hidden");
 });
 
 logoutBtn.addEventListener("click", async () => {
@@ -993,6 +1038,18 @@ wizardForm.addEventListener('submit', e => {
   const orderId = 'DX-' + Math.floor(100000 + Math.random() * 900000);
   buildReview(orderId);
   orderConfirmedBox.hidden = false;
+  const blast = document.getElementById('orderBlast');
+  if (blast) {
+    blast.classList.remove('show');
+    void blast.offsetWidth;
+    blast.classList.add('show');
+    window.setTimeout(() => blast.classList.remove('show'), 1500);
+  }
+  const orderMessage = encodeURIComponent('Hi DuonixMC! I have placed an order. Order ID: ' + orderId + '. Please guide me with the next steps.');
+  document.querySelectorAll('.dm-cta-row a').forEach(a => {
+    const base = a.href.split('?')[0];
+    a.href = base + '?text=' + orderMessage;
+  });
   backButton.hidden = true;
   submitButton.hidden = true;
   resetButton.hidden = false;
